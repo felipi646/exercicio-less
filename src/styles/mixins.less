@@ -1,0 +1,20 @@
+.center-flex(@type: both) {
+    display: flex;
+    justify-content: center;
+
+    & when (@type = both) {
+        align-items: center;
+    }
+}
+
+.radius(@size: @radius-small) {
+    border-radius: @size;
+}
+
+.breakpoint(@size) when (isstring(@size)) {
+    @media screen and (max-width: extract(@breakpoints, @size)) {
+        & {
+            @arguments(); 
+        }
+    }
+}
